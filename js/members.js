@@ -263,8 +263,10 @@ function memdetTab(tab){
     document.getElementById('memdet-txn-card').style.display='none';
     const days=[];
     const now=getBSTDate();
-    for(let i=6;i>=0;i--){ const d=new Date(now); d.setDate(d.getDate()-i); days.push(toISODate(d)); }
-    let html=`<div class="sec-title">🍽️ গত ৭ দিনের মিল</div>`;
+    // ✅ CHANGE (2026-11-28): আগে ছিল গত ৭ দিন (আজ সহ পেছনের)। এখন আজ সহ সামনের ৭ দিন (আজ + পরের ৬ দিন)।
+    // ভবিষ্যতের দিনের মিল DB.meals-এ আগে থেকেই লোড থাকে (পরের মেস মাসেরও) — এন্ট্রি না থাকলে 'off' দেখায়।
+    for(let i=0;i<7;i++){ const d=new Date(now); d.setDate(d.getDate()+i); days.push(toISODate(d)); }
+    let html=`<div class="sec-title">🍽️ আগামী ৭ দিনের মিল (আজ সহ)</div>`;
     html+=`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
       <tr style="background:var(--bg)"><th style="padding:6px;text-align:left">তারিখ</th><th>সকাল</th><th>দুপুর</th><th>রাত</th><th>মোট</th></tr>`;
     let grandTotal=0;

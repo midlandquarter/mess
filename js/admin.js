@@ -985,7 +985,9 @@ function downloadDayPDF(){
 
   // ── Totals ──
   let totBQ=0,totLQ=0,totDQ=0,totBM=0,totLM=0,totDM=0;
-  const activeUsers = DB.users.filter(u=>!u.blocked && isActiveInMonth(u, messMonthKey()));
+  // ✅ FIX (2026-11-28): ব্লক করা সদস্যও আনব্লকের মতোই তালিকা ও মোটে থাকবেন (মিল না থাকলেও সারি আসবে)।
+  // মাস ধরা হয় দেখা তারিখের (dt) — ফলে পুরনো তারিখে Resigned সদস্য বাদ পড়ে না।
+  const activeUsers = DB.users.filter(u=>isActiveInMonth(u, messMonthKey(new Date(dt+'T00:00:00'))));
   activeUsers.forEach(u=>{
     const meal=DB.meals[u.u+'_'+dt]||{};
     const bm=meal.b||{t:'off',q:1}, lm=meal.l||{t:'off',q:1}, dm=meal.d||{t:'off',q:1};
@@ -1211,7 +1213,9 @@ function downloadDayImage(){
 
   // ── Totals (downloadDayPDF()-এর সাথে অভিন্ন হিসাব) ──
   let totBQ=0,totLQ=0,totDQ=0,totBM=0,totLM=0,totDM=0;
-  const activeUsers = DB.users.filter(u=>!u.blocked && isActiveInMonth(u, messMonthKey()));
+  // ✅ FIX (2026-11-28): ব্লক করা সদস্যও আনব্লকের মতোই তালিকা ও মোটে থাকবেন (মিল না থাকলেও সারি আসবে)।
+  // মাস ধরা হয় দেখা তারিখের (dt) — ফলে পুরনো তারিখে Resigned সদস্য বাদ পড়ে না।
+  const activeUsers = DB.users.filter(u=>isActiveInMonth(u, messMonthKey(new Date(dt+'T00:00:00'))));
   activeUsers.forEach(u=>{
     const meal=DB.meals[u.u+'_'+dt]||{};
     const bm=meal.b||{t:'off',q:1}, lm=meal.l||{t:'off',q:1}, dm=meal.d||{t:'off',q:1};
